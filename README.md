@@ -1,4 +1,4 @@
-# 🎮 Pequenos Génios
+# 🎮 Pequenos Gênios
 
 Um site de jogos educativos interativos desenvolvido para crianças de 4 a 10 anos, focado no aprendizado através da diversão.
 
