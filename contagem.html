@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Contagem - Pequenos Gênios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Menu de navegação -->
+    <nav class="top-nav">
+        <a href="index.html">🏠 Voltar ao Menu Principal</a>
+    </nav>
+
+    <div class="game-container">
+        <!-- Tela de Menu -->
+        <div id="menu-screen" class="screen active">
+            <h1>🔢 Jogo de Contagem</h1>
+            <p class="subtitle">Conte quantos objetos aparecem e escolha o número certo.</p>
+            
+            <div class="diff-row">
+                <button onclick="startGame('easy')">Fácil (1-5)</button>
+                <button onclick="startGame('medium')">Médio (1-10)</button>
+                <button onclick="startGame('hard')">Difícil (1-15)</button>
+            </div>
+            
+            <p style="color: #666; margin-top: 20px;">10 rodadas por jogo</p>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button onclick="showMenu()" class="btn-small">← Voltar</button>
+                <div class="game-info">
+                    <span id="round-info">Rodada 1 / 10</span>
+                    <span id="score-info">Acertos: 0</span>
+                </div>
+            </div>
+
+            <h2 id="prompt">Quantos objetos há na tela?</h2>
+            
+            <div id="objects-container" class="objects-grid"></div>
+            
+            <div id="options-container" class="options-grid"></div>
+        </div>
+
+        <!-- Tela Final -->
+        <div id="end-screen" class="overlay hidden">
+            <div class="modal-box">
+                <h2>🎉 Parabéns!</h2>
+                <div id="final-result" class="score-display">
+                    <p id="final-score">Você acertou 0 de 10!</p>
+                    <p id="performance"></p>
+                </div>
+                <div class="modal-buttons">
+                    <button onclick="showMenu()">🏠 Menu</button>
+                    <button onclick="restartGame()">🔄 Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="game-footer">
+        <p>&copy; 2025 Pequenos Génios - Desenvolvido por Grazi</p>
+    </div>
+
+    <script>
+        // Lista de objetos escolares
+        const schoolObjects = [
+            "https://i.ibb.co/nqLqMJf6/Quadro.png",
+            "https://i.ibb.co/tPMjFPG7/Borracha.png",
+            "https://i.ibb.co/MDB764bS/Apontador.png",
+            "https://i.ibb.co/nqKZsXcD/Cadeira.png",
+            "https://i.ibb.co/gbRygbhh/Caderno.png",
+            "https://i.ibb.co/Bhjkwcc/Carteira.png",
+            "https://i.ibb.co/qL4JxX2Q/Cola.png",
+            "https://i.ibb.co/v4hRxfFr/Lap-s.png",
+            "https://i.ibb.co/YVYtdVt/Livros.png",
+            "https://i.ibb.co/v4mFHZ8w/Mochila.png",
+            "https://i.ibb.co/Kz5QxBLp/Onibus.png",
+            "https://i.ibb.co/gMdd5kYZ/R-gua.png",
+            "https://i.ibb.co/XrqYCN4c/Tesoura.png"
+        ];
+
+        // Variáveis do jogo
+        let currentDifficulty = 'easy';
+        let maxObjects = 5;
+        let totalRounds = 10;
+        let currentRound = 0;
+        let score = 0;
+        let correctAnswer = 0;
+        let isLocked = false;
+
+        // Elementos DOM
+        const menuScreen = document.getElementById('menu-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const endScreen = document.getElementById('end-screen');
+        const objectsContainer = document.getElementById('objects-container');
+        const optionsContainer = document.getElementById('options-container');
+
+        // Iniciar jogo
+        function startGame(difficulty) {
+            currentDifficulty = difficulty;
+            
+            // Configurar dificuldade
+            switch(difficulty) {
+                case 'easy': maxObjects = 5; break;
+                case 'medium': maxObjects = 10; break;
+                case 'hard': maxObjects = 15; break;
+            }
+
+            // Resetar variáveis
+            currentRound = 0;
+            score = 0;
+            
+            // Trocar telas
+            menuScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            endScreen.classList.add('hidden');
+            
+            // Começar primeira rodada
+            nextRound();
+        }
+
+        // Próxima rodada
+        function nextRound() {
+            if (currentRound >= totalRounds) {
+                showEndScreen();
+                return;
+            }
+
+            currentRound++;
+            isLocked = false;
+            
+            updateRoundInfo();
+            generateRound();
+        }
+
+        // Gerar nova rodada
+        function generateRound() {
+            // Limpar containers
+            objectsContainer.innerHTML = '';
+            optionsContainer.innerHTML = '';
+
+            // Escolher objeto aleatório e quantidade
+            const randomObject = schoolObjects[Math.floor(Math.random() * schoolObjects.length)];
+            correctAnswer = Math.floor(Math.random() * maxObjects) + 1;
+
+            // Configurar grid de objetos
+            const cols = Math.min(5, Math.ceil(Math.sqrt(correctAnswer)));
+            objectsContainer.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+            // Mostrar objetos
+            for (let i = 0; i < correctAnswer; i++) {
+                const img = document.createElement('img');
+                img.src = randomObject;
+                img.alt = 'Objeto escolar';
+                objectsContainer.appendChild(img);
+            }
+
+            // Criar opções de resposta
+            const options = generateOptions(correctAnswer);
+            
+            // Configurar grid de opções
+            optionsContainer.style.gridTemplateColumns = `repeat(${Math.min(5, options.length)}, 1fr)`;
+            
+            options.forEach(num => {
+                const button = document.createElement('button');
+                button.textContent = num;
+                button.onclick = () => checkAnswer(button, num);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Gerar opções de resposta
+        function generateOptions(correct) {
+            const options = new Set([correct]);
+            
+            // Adicionar 4 opções incorretas
+            while (options.size < 5) {
+                const option = Math.floor(Math.random() * maxObjects) + 1;
+                options.add(option);
+            }
+            
+            // Converter para array e embaralhar
+            const optionsArray = Array.from(options);
+            return optionsArray.sort(() => Math.random() - 0.5);
+        }
+
+        // Verificar resposta
+        function checkAnswer(button, chosenNumber) {
+            if (isLocked) return;
+            
+            isLocked = true;
+
+            if (chosenNumber === correctAnswer) {
+                // Resposta correta
+                score++;
+                button.classList.add('correct');
+                
+                // Feedback visual positivo
+                setTimeout(() => {
+                    nextRound();
+                }, 800);
+            } else {
+                // Resposta incorreta
+                button.classList.add('wrong');
+                
+                // Mostrar resposta correta
+                const buttons = optionsContainer.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    if (parseInt(btn.textContent) === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                    btn.disabled = true;
+                });
+                
+                setTimeout(() => {
+                    nextRound();
+                }, 1200);
+            }
+        }
+
+        // Atualizar informações da rodada
+        function updateRoundInfo() {
+            document.getElementById('round-info').textContent = `Rodada ${currentRound} / ${totalRounds}`;
+            document.getElementById('score-info').textContent = `Acertos: ${score}`;
+        }
+
+        // Mostrar tela final
+        function showEndScreen() {
+            gameScreen.classList.remove('active');
+            endScreen.classList.remove('hidden');
+            
+            const percentage = (score / totalRounds) * 100;
+            document.getElementById('final-score').textContent = `Você acertou ${score} de ${totalRounds}!`;
+            
+            let performance = '';
+            if (percentage >= 90) {
+                performance = '🏆 Excelente! Você é um mestre da matemática!';
+            } else if (percentage >= 70) {
+                performance = '🌟 Muito bom! Continue praticando!';
+            } else if (percentage >= 50) {
+                performance = '👍 Bom trabalho! Você está melhorando!';
+            } else {
+                performance = '💪 Não desista! A prática leva à perfeição!';
+            }
+            
+            document.getElementById('performance').textContent = performance;
+        }
+
+        // Mostrar menu
+        function showMenu() {
+            gameScreen.classList.remove('active');
+            endScreen.classList.add('hidden');
+            menuScreen.classList.add('active');
+        }
+
+        // Reiniciar jogo
+        function restartGame() {
+            endScreen.classList.add('hidden');
+            startGame(currentDifficulty);
+        }
+    </script>
+</body>
+</html>

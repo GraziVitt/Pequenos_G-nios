@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pequenos Gênios</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Fonte */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(180deg, #f7fff9 0%, #e7f7ff 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: #d6f5d6;
+            border-bottom: 2px solid #a3d9a3;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo h1 {
+            margin-left: 10px;
+            color: #4d8055;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #4d8055;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px;
+            background: #eef9f1;
+        }
+
+        .hero-text {
+            max-width: 50%;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5em;
+            color: #4d8055;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            margin: 15px 0;
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #4d8055;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #3a6643;
+            transform: translateY(-2px);
+        }
+
+        .hero-img {
+            max-width: 45%;
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Sobre */
+        .about {
+            text-align: center;
+            padding: 60px 50px;
+            background: #d6f5d6;
+        }
+
+        .about h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            color: #4d8055;
+        }
+
+        .about p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        /* Personagens */
+        .characters {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .characters img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .characters img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Jogos */
+        .services {
+            padding: 60px 50px;
+            text-align: center;
+            background: #f7fff9;
+        }
+
+        .services h2 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: #4d8055;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .service-card h3 {
+            color: #4d8055;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .service-card .btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 0.9em;
+        }
+
+        /* Benefícios */
+        .reviews {
+            background: #d6f5d6;
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .reviews h2 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: #4d8055;
+        }
+
+        .review-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .review {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* Rodapé */
+        footer {
+            background: #4d8055;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 0;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .hero-text h2 {
+                font-size: 2em;
+            }
+
+            header {
+                padding: 15px 20px;
+            }
+
+            .characters {
+                gap: 20px;
+            }
+
+            .characters img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .services, .about, .reviews {
+                padding: 40px 20px;
+            }
+
+            .service-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">
+            <img src="img/Logo pequenos Gênios.png" width="80" alt="Pequenos Génios">
+            <h1>Pequenos Gênios</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#jogos">Jogos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Principal -->
+    <section id="inicio" class="hero">
+        <div class="hero-text">
+            <h2>Aprenda brincando com jogos educativos!</h2>
+            <p>Diversão e aprendizado para crianças de 5 a 10 anos.</p>
+            <a href="#jogos" class="btn">Jogar Agora</a>
+        </div>
+        <div class="hero-img">
+            <img src="img/Crianças estudando (1).png" alt="Crianças estudando">
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="about">
+        <h2>Sobre Nós</h2>
+        <p>O Pequenos Gênios é um espaço onde as crianças aprendem enquanto se divertem. Jogos de memória, contagem, sequências numéricas e muito mais!</p>
+    </section>
+
+    <!-- Jogos -->
+    <section id="jogos" class="services">
+        <h2>Nossos Jogos</h2>
+
+        <!-- Personagens -->
+        <div class="characters">
+            <img src="img/Mateo (1).png" alt="Mateo - Personagem">
+            <img src="img/Livia (1).png" alt="Livia - Personagem">
+            <img src="img/Lucas (1).png" alt="Lucas - Personagem">
+        </div>
+
+        <div class="service-list">
+            <div class="service-card">
+                <img src="img/memória-icone (1).png" alt="Ícone Memória">
+                <h3>Jogo da Memória</h3>
+                <p>Desenvolva a memória e concentração encontrando os pares de animais.</p>
+                <a href="memoria.html" class="btn">Jogar</a>
+            </div>
+
+            <div class="service-card">
+                <img src="img/Contagem-icone.png" alt="Ícone Contagem">
+                <h3>Jogo de Contagem</h3>
+                <p>Conte os objetos na tela e escolha o número correto.</p>
+                <a href="contagem.html" class="btn">Jogar</a>
+            </div>
+
+            <div class="service-card">
+                <img src="img/puzzle-icone.png" alt="Ícone Puzzle">
+                <h3>Sequência Numérica</h3>
+                <p>Monte a sequência numérica correta neste divertido puzzle.</p>
+                <a href="puzzle.html" class="btn">Jogar</a>
+            </div>
+
+            <div class="service-card">
+                <img src="img/Silaba-icone.png" alt="Ícone Sílabas">
+                <h3>Jogo de Sílabas</h3>
+                <p>Forme palavras separando corretamente as sílabas.</p>
+                <a href="silabas.html" class="btn">Jogar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="reviews">
+        <h2>Benefícios dos Nossos Jogos</h2>
+        <div class="review-list">
+            <div class="review">
+                <p><strong>Desenvolvimento do Raciocínio Lógico</strong><br>
+                Exercita o pensamento lógico através de desafios divertidos</p>
+            </div>
+            <div class="review">
+                <p><strong>Estimulação da Memória e Atenção</strong><br>
+                Fortalece a capacidade de concentração e memorização</p>
+            </div>
+            <div class="review">
+                <p><strong>Reconhecimento de Letras e Números</strong><br>
+                Facilita o aprendizado de números, letras e formação de palavras</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Pequenos Gênios - Desenvolvido por Grazi. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

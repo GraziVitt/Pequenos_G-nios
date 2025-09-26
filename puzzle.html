@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Numérico - Pequenos Gênios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Menu de navegação -->
+    <nav class="top-nav">
+        <a href="index.html">🏠 Voltar ao Menu Principal</a>
+    </nav>
+
+    <div class="game-container">
+        <!-- Tela de Menu -->
+        <div id="menu-screen" class="screen active">
+            <h1>🧩 Puzzle Numérico</h1>
+            <p class="subtitle">Monte a sequência numérica deslizando as peças!</p>
+            
+            <div class="diff-row">
+                <button onclick="startGame(3)">Fácil (3x3)</button>
+                <button onclick="startGame(4)">Médio (4x4)</button>
+                <button onclick="startGame(5)">Difícil (5x5)</button>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button onclick="showMenu()" class="btn-small">← Voltar</button>
+                <div class="game-info">
+                    <span id="moves-count">Movimentos: 0</span>
+                </div>
+            </div>
+
+            <h2>Monte a sequência de 1 até <span id="max-number"></span>!</h2>
+            
+            <div id="puzzle-board" class="puzzle-board"></div>
+            
+            <button onclick="shuffleBoard()" class="btn-secondary">🔀 Embaralhar</button>
+        </div>
+
+        <!-- Tela Final -->
+        <div id="end-screen" class="overlay hidden">
+            <div class="modal-box">
+                <h2>🎉 Parabéns!</h2>
+                <p>Você completou o puzzle!</p>
+                <div class="score-display">
+                    <p id="final-moves">Movimentos: 0</p>
+                    <p id="final-time">Tempo: 0s</p>
+                </div>
+                <div class="modal-buttons">
+                    <button onclick="showMenu()">🏠 Menu</button>
+                    <button onclick="restartGame()">🔄 Tentar Novamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="game-footer">
+        <p>&copy; 2025 Pequenos Génios - Desenvolvido por Grazi</p>
+    </div>
+
+    <script>
+        // Variáveis do jogo
+        let boardSize = 3;
+        let moves = 0;
+        let startTime = 0;
+        let gameBoard = [];
+        let emptyPosition = { row: 0, col: 0 };
+        
+        const menuScreen = document.getElementById('menu-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const endScreen = document.getElementById('end-screen');
+        const puzzleBoard = document.getElementById('puzzle-board');
+
+        // Iniciar jogo
+        function startGame(size) {
+            boardSize = size;
+            moves = 0;
+            startTime = Date.now();
+            
+            menuScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            endScreen.classList.add('hidden');
+            
+            document.getElementById('max-number').textContent = size * size - 1;
+            updateMovesDisplay();
+            initializeBoard();
+        }
+
+        // Inicializar tabuleiro
+        function initializeBoard() {
+            // Criar array ordenado
+            gameBoard = [];
+            for (let i = 1; i < boardSize * boardSize; i++) {
+                gameBoard.push(i);
+            }
+            gameBoard.push(0); // espaço vazio
+            
+            // Posição inicial do espaço vazio
+            emptyPosition = { row: boardSize - 1, col: boardSize - 1 };
+            
+            // Embaralhar garantindo solvabilidade
+            do {
+                shuffleArray(gameBoard);
+                findEmptyPosition();
+            } while (isSolved() || !isSolvable());
+            
+            renderBoard();
+        }
+
+        // Embaralhar array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Encontrar posição do espaço vazio
+        function findEmptyPosition() {
+            const emptyIndex = gameBoard.indexOf(0);
+            emptyPosition = {
+                row: Math.floor(emptyIndex / boardSize),
+                col: emptyIndex % boardSize
+            };
+        }
+
+        // Verificar se o puzzle é solucionável
+        function isSolvable() {
+            let inversions = 0;
+            const flatBoard = gameBoard.filter(num => num !== 0);
+
+            for (let i = 0; i < flatBoard.length - 1; i++) {
+                for (let j = i + 1; j < flatBoard.length; j++) {
+                    if (flatBoard[i] > flatBoard[j]) {
+                        inversions++;
+                    }
+                }
+            }
+
+            if (boardSize % 2 === 1) {
+                return inversions % 2 === 0;
+            } else {
+                const emptyRowFromBottom = boardSize - emptyPosition.row;
+                return (emptyRowFromBottom % 2 === 1) === (inversions % 2 === 0);
+            }
+        }
+
+        // Renderizar tabuleiro
+        function renderBoard() {
+            puzzleBoard.innerHTML = '';
+            puzzleBoard.style.gridTemplateColumns = `repeat(${boardSize}, 1fr)`;
+            puzzleBoard.style.gridTemplateRows = `repeat(${boardSize}, 1fr)`;
+            
+            gameBoard.forEach((num, index) => {
+                const tile = document.createElement('button');
+                const row = Math.floor(index / boardSize);
+                const col = index % boardSize;
+                
+                tile.classList.add('puzzle-tile');
+                
+                if (num !== 0) {
+                    tile.textContent = num;
+                    tile.onclick = () => moveTile(row, col);
+                } else {
+                    tile.classList.add('empty');
+                }
+                
+                puzzleBoard.appendChild(tile);
+            });
+        }
+
+        // Mover peça
+        function moveTile(row, col) {
+            const rowDiff = Math.abs(row - emptyPosition.row);
+            const colDiff = Math.abs(col - emptyPosition.col);
+
+            // Verificar se o movimento é válido
+            if ((rowDiff === 1 && colDiff === 0) || (rowDiff === 0 && colDiff === 1)) {
+                const clickedIndex = row * boardSize + col;
+                const emptyIndex = emptyPosition.row * boardSize + emptyPosition.col;
+
+                // Trocar posições
+                [gameBoard[clickedIndex], gameBoard[emptyIndex]] = [gameBoard[emptyIndex], gameBoard[clickedIndex]];
+                emptyPosition = { row, col };
+
+                moves++;
+                updateMovesDisplay();
+                renderBoard();
+
+                if (isSolved()) {
+                    setTimeout(showEndScreen, 300);
+                }
+            }
+        }
+
+        // Verificar se está resolvido
+        function isSolved() {
+            for (let i = 0; i < gameBoard.length - 1; i++) {
+                if (gameBoard[i] !== i + 1) {
+                    return false;
+                }
+            }
+            return gameBoard[gameBoard.length - 1] === 0;
+        }
+
+        // Atualizar display de movimentos
+        function updateMovesDisplay() {
+            document.getElementById('moves-count').textContent = `Movimentos: ${moves}`;
+        }
+
+        // Embaralhar tabuleiro novamente
+        function shuffleBoard() {
+            moves = 0;
+            startTime = Date.now();
+            updateMovesDisplay();
+            initializeBoard();
+        }
+
+        // Mostrar tela final
+        function showEndScreen() {
+            const endTime = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('final-moves').textContent = `Movimentos: ${moves}`;
+            document.getElementById('final-time').textContent = `Tempo: ${endTime}s`;
+            endScreen.classList.remove('hidden');
+        }
+
+        // Mostrar menu
+        function showMenu() {
+            gameScreen.classList.remove('active');
+            endScreen.classList.add('hidden');
+            menuScreen.classList.add('active');
+        }
+
+        // Reiniciar jogo
+        function restartGame() {
+            endScreen.classList.add('hidden');
+            startGame(boardSize);
+        }
+    </script>
+</body>
+</html>

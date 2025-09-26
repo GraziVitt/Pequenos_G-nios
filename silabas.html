@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Sílabas - Pequenos Gênios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Menu de navegação -->
+    <nav class="top-nav">
+        <a href="index.html">🏠 Voltar ao Menu Principal</a>
+    </nav>
+
+    <div class="game-container">
+        <!-- Tela de Menu -->
+        <div id="menu-screen" class="screen active">
+            <h1>🔤 Jogo de Sílabas</h1>
+            <p class="subtitle">Monte as palavras separando corretamente as sílabas!</p>
+            <button onclick="startGame()" class="btn">▶ Começar a Jogar</button>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button onclick="showMenu()" class="btn-small">← Voltar</button>
+                <div class="game-info">
+                    <span id="phase-info">Fase 1/10</span>
+                    <span id="points-info">Pontos: 0</span>
+                </div>
+            </div>
+
+            <img id="word-image" class="word-image" src="" alt="Imagem da palavra">
+            
+            <div id="answer-area" class="answer-area">
+                <p style="color: #666; margin: 0;">Clique nas sílabas para formar a palavra</p>
+            </div>
+            
+            <div id="syllable-options" class="syllable-options"></div>
+            
+            <div style="margin-top: 20px;">
+                <button onclick="clearAnswer()" class="btn-warning">🗑️ Limpar</button>
+                <button onclick="checkAnswer()" class="btn">✅ Conferir</button>
+            </div>
+            
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <!-- Tela Final -->
+        <div id="end-screen" class="overlay hidden">
+            <div class="modal-box">
+                <h2>🎉 Parabéns!</h2>
+                <div class="score-display">
+                    <p id="final-score"></p>
+                    <p id="performance-message"></p>
+                </div>
+                <div class="modal-buttons">
+                    <button onclick="showMenu()">🏠 Menu</button>
+                    <button onclick="startGame()">🔄 Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="game-footer">
+        <p>&copy; 2025 Pequenos Génios - Desenvolvido por Grazi</p>
+    </div>
+
+    <script>
+        // Banco de palavras
+        const wordsDatabase = [
+            { name: "BALDE", img: "https://i.ibb.co/XxYvYmwz/Balde.png", syllables: ["BAL", "DE"] },
+            { name: "BALA", img: "https://i.ibb.co/qYCd35rP/Bala.png", syllables: ["BA", "LA"] },
+            { name: "BATATA", img: "https://i.ibb.co/2Y77NKyh/Batata.png", syllables: ["BA", "TA", "TA"] },
+            { name: "BOLA", img: "https://i.ibb.co/zH8GKbQH/Bola.png", syllables: ["BO", "LA"] },
+            { name: "CAFÉ", img: "https://i.ibb.co/HT6ZHSNb/Caf.png", syllables: ["CA", "FÉ"] },
+            { name: "CALÇA", img: "https://i.ibb.co/393xsQy4/Cal-a.png", syllables: ["CAL", "ÇA"] },
+            { name: "CAMISETA", img: "https://i.ibb.co/vxwr1G2Y/Camiseta.png", syllables: ["CA", "MI", "SE", "TA"] },
+            { name: "CASA", img: "https://i.ibb.co/FqbY5wxR/Casa.png", syllables: ["CA", "SA"] },
+            { name: "CELULAR", img: "https://i.ibb.co/9kJY6Kcw/Celular.png", syllables: ["CE", "LU", "LAR"] },
+            { name: "CHAPÉU", img: "https://i.ibb.co/8gNDS61r/Chap-u.png", syllables: ["CHA", "PÉU"] },
+            { name: "CHINELO", img: "https://i.ibb.co/nMHkJK4K/Chinelo.png", syllables: ["CHI", "NE", "LO"] },
+            { name: "COBERTOR", img: "https://i.ibb.co/RkGzKk6f/Cobertor.png", syllables: ["CO", "BER", "TOR"] },
+            { name: "FOGUEIRA", img: "https://i.ibb.co/6f8N8TM/Fogueira.png", syllables: ["FO", "GUEI", "RA"] },
+            { name: "GUARDA-SOL", img: "https://i.ibb.co/jPShbMdp/Guarda-Sol.png", syllables: ["GUAR", "DA", "SOL"] },
+            { name: "MARTELO", img: "https://i.ibb.co/TxT9d0Kz/Martelo.png", syllables: ["MAR", "TE", "LO"] },
+            { name: "PIRULITO", img: "https://i.ibb.co/zhGCKmVH/Pirulito.png", syllables: ["PI", "RU", "LI", "TO"] },
+            { name: "PLANTA", img: "https://i.ibb.co/dwdMWCV9/Planta.png", syllables: ["PLAN", "TA"] },
+            { name: "PULSEIRA", img: "https://i.ibb.co/HfYJjcG3/Pulseira.png", syllables: ["PUL", "SEI", "RA"] },
+            { name: "SAPATO", img: "https://i.ibb.co/5XDvZGXR/Sapato.png", syllables: ["SA", "PA", "TO"] },
+            { name: "TRAVESSEIRO", img: "https://i.ibb.co/20m87TJy/Travesseiro.png", syllables: ["TRA", "VES", "SEI", "RO"] },
+            { name: "VESTIDO", img: "https://i.ibb.co/C3yf6h53/Vestido.png", syllables: ["VES", "TI", "DO"] }
+        ];
+
+        // Variáveis do jogo
+        let currentPhase = 0;
+        let score = 0;
+        let playerAnswer = [];
+        let currentWord = null;
+        let usedWords = [];
+
+        // Elementos DOM
+        const menuScreen = document.getElementById('menu-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const endScreen = document.getElementById('end-screen');
+        const wordImage = document.getElementById('word-image');
+        const answerArea = document.getElementById('answer-area');
+        const syllableOptions = document.getElementById('syllable-options');
+        const feedback = document.getElementById('feedback');
+
+        // Iniciar jogo
+        function startGame() {
+            currentPhase = 0;
+            score = 0;
+            usedWords = [];
+            
+            menuScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            endScreen.classList.add('hidden');
+            
+            nextPhase();
+        }
+
+        // Próxima fase
+        function nextPhase() {
+            if (currentPhase >= 10) {
+                showEndScreen();
+                return;
+            }
+
+            currentPhase++;
+            playerAnswer = [];
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            
+            updatePhaseInfo();
+            selectNewWord();
+            renderWord();
+        }
+
+        // Selecionar nova palavra
+        function selectNewWord() {
+            let availableWords = wordsDatabase.filter(word => !usedWords.includes(word.name));
+            
+            if (availableWords.length === 0) {
+                usedWords = [];
+                availableWords = [...wordsDatabase];
+            }
+            
+            currentWord = availableWords[Math.floor(Math.random() * availableWords.length)];
+            usedWords.push(currentWord.name);
+        }
+
+        // Renderizar palavra atual
+        function renderWord() {
+            wordImage.src = currentWord.img;
+            wordImage.alt = currentWord.name;
+            
+            updateAnswerArea();
+            createSyllableOptions();
+        }
+
+        // Criar opções de sílabas
+        function createSyllableOptions() {
+            syllableOptions.innerHTML = '';
+            
+            // Sílabas extras para confundir
+            const extraSyllables = ["BA", "BE", "BI", "BO", "BU", "CA", "CE", "CI", "CO", "CU", 
+                                 "DA", "DE", "DI", "DO", "DU", "FA", "FE", "FI", "FO", "FU",
+                                 "GA", "GE", "GI", "GO", "GU", "LA", "LE", "LI", "LO", "LU",
+                                 "MA", "ME", "MI", "MO", "MU", "NA", "NE", "NI", "NO", "NU",
+                                 "PA", "PE", "PI", "PO", "PU", "RA", "RE", "RI", "RO", "RU",
+                                 "SA", "SE", "SI", "SO", "SU", "TA", "TE", "TI", "TO", "TU"];
+            
+            let allSyllables = [...currentWord.syllables];
+            
+            // Adicionar 3-4 sílabas incorretas
+            const numExtras = Math.min(4, Math.max(3, 8 - currentWord.syllables.length));
+            for (let i = 0; i < numExtras; i++) {
+                let extraSyllable;
+                do {
+                    extraSyllable = extraSyllables[Math.floor(Math.random() * extraSyllables.length)];
+                } while (allSyllables.includes(extraSyllable));
+                allSyllables.push(extraSyllable);
+            }
+            
+            // Embaralhar opções
+            allSyllables.sort(() => Math.random() - 0.5);
+            
+            // Criar botões
+            allSyllables.forEach(syllable => {
+                const button = document.createElement('button');
+                button.textContent = syllable;
+                button.classList.add('syllable-btn');
+                button.onclick = () => selectSyllable(syllable, button);
+                syllableOptions.appendChild(button);
+            });
+        }
+
+        // Selecionar sílaba
+        function selectSyllable(syllable, button) {
+            if (button.disabled) return;
+            
+            playerAnswer.push(syllable);
+            button.disabled = true;
+            button.classList.add('selected');
+            
+            updateAnswerArea();
+        }
+
+        // Atualizar área de resposta
+        function updateAnswerArea() {
+            answerArea.innerHTML = '';
+            
+            if (playerAnswer.length === 0) {
+                const placeholder = document.createElement('p');
+                placeholder.textContent = 'Clique nas sílabas para formar a palavra';
+                placeholder.style.color = '#666';
+                placeholder.style.margin = '0';
+                answerArea.appendChild(placeholder);
+            } else {
+                playerAnswer.forEach((syllable, index) => {
+                    const span = document.createElement('span');
+                    span.textContent = syllable;
+                    span.classList.add('answer-syllable');
+                    span.onclick = () => removeSyllable(index);
+                    answerArea.appendChild(span);
+                });
+            }
+        }
+
+        // Remover sílaba
+        function removeSyllable(index) {
+            const removedSyllable = playerAnswer[index];
+            playerAnswer.splice(index, 1);
+            
+            // Reabilitar botão
+            const buttons = syllableOptions.querySelectorAll('.syllable-btn');
+            buttons.forEach(button => {
+                if (button.textContent === removedSyllable && button.disabled) {
+                    button.disabled = false;
+                    button.classList.remove('selected');
+                    return;
+                }
+            });
+            
+            updateAnswerArea();
+        }
+
+        // Limpar resposta
+        function clearAnswer() {
+            playerAnswer = [];
+            
+            // Reabilitar todos os botões
+            const buttons = syllableOptions.querySelectorAll('.syllable-btn');
+            buttons.forEach(button => {
+                button.disabled = false;
+                button.classList.remove('selected');
+            });
+            
+            updateAnswerArea();
+        }
+
+        // Verificar resposta
+        function checkAnswer() {
+            if (playerAnswer.length === 0) {
+                showFeedback('❓ Selecione pelo menos uma sílaba!', 'error');
+                return;
+            }
+
+            const playerWord = playerAnswer.join('');
+            const correctWord = currentWord.syllables.join('');
+            
+            if (playerWord === correctWord) {
+                score++;
+                showFeedback(`✅ Parabéns! A palavra é ${currentWord.name}!`, 'success');
+            } else {
+                showFeedback(`❌ Errou! A palavra correta é ${currentWord.name}`, 'error');
+            }
+            
+            updatePhaseInfo();
+            
+            // Desabilitar todos os botões
+            const buttons = syllableOptions.querySelectorAll('.syllable-btn');
+            buttons.forEach(button => button.disabled = true);
+            
+            setTimeout(() => {
+                nextPhase();
+            }, 2500);
+        }
+
+        // Mostrar feedback
+        function showFeedback(message, type) {
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+        }
+
+        // Atualizar informações da fase
+        function updatePhaseInfo() {
+            document.getElementById('phase-info').textContent = `Fase ${currentPhase}/10`;
+            document.getElementById('points-info').textContent = `Pontos: ${score}`;
+        }
+
+        // Mostrar tela final
+        function showEndScreen() {
+            gameScreen.classList.remove('active');
+            endScreen.classList.remove('hidden');
+            
+            const percentage = (score / 10) * 100;
+            document.getElementById('final-score').textContent = `Você acertou ${score} de 10 palavras! (${percentage}%)`;
+            
+            let performance = '';
+            if (percentage >= 90) {
+                performance = '🏆 Excelente! Você é um mestre das sílabas!';
+            } else if (percentage >= 70) {
+                performance = '🌟 Muito bom! Continue praticando!';
+            } else if (percentage >= 50) {
+                performance = '👍 Bom trabalho! Você está melhorando!';
+            } else {
+                performance = '💪 Não desista! A prática leva à perfeição!';
+            }
+            
+            document.getElementById('performance-message').textContent = performance;
+        }
+
+        // Mostrar menu
+        function showMenu() {
+            gameScreen.classList.remove('active');
+            endScreen.classList.add('hidden');
+            menuScreen.classList.add('active');
+        }
+    </script>
+</body>
+</html>

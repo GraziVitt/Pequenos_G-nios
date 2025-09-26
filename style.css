@@ -1,0 +1,610 @@
+/* Reset Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fonte Global */
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(180deg, #f7fff9 0%, #e7f7ff 100%);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== MENU DE NAVEGAÇÃO PADRONIZADO ===== */
+.top-nav {
+  background: #4d8055;
+  padding: 12px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.top-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-nav a:hover {
+  background: #3a6643;
+  transform: translateY(-1px);
+}
+
+/* ===== CONTAINER PRINCIPAL PADRONIZADO ===== */
+.game-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* ===== TÍTULOS PADRONIZADOS ===== */
+h1 {
+  color: #4d8055;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #4d8055;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: #4d8055;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+/* ===== BOTÕES PADRONIZADOS ===== */
+button, .btn {
+  background: linear-gradient(145deg, #6bbf9c, #4d8055);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  margin: 8px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  text-decoration: none;
+  display: inline-block;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  background: linear-gradient(145deg, #4d8055, #3a6643);
+}
+
+button:active, .btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Variações de botões */
+.btn-secondary {
+  background: linear-gradient(145deg, #87cefa, #70b8ff);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(145deg, #70b8ff, #5aa3f0);
+}
+
+.btn-warning {
+  background: linear-gradient(145deg, #ff9800, #e68900);
+}
+
+.btn-warning:hover {
+  background: linear-gradient(145deg, #e68900, #cc7700);
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  margin: 4px;
+}
+
+/* ===== TELAS DE JOGO PADRONIZADAS ===== */
+.screen {
+  display: none;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.screen.active {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+  visibility: hidden;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MENU INICIAL PADRONIZADO ===== */
+.menu-screen {
+  text-align: center;
+  background: linear-gradient(180deg, #ffffffee, #f0fbffee);
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 8px 24px rgba(20,20,20,0.1);
+  margin: 20px auto;
+  max-width: 600px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+.diff-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+/* ===== CABEÇALHO DO JOGO PADRONIZADO ===== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f0fbff;
+  border-radius: 12px;
+}
+
+.game-info {
+  display: flex;
+  gap: 20px;
+  font-weight: bold;
+  color: #4d8055;
+}
+
+/* ===== OVERLAY/MODAL PADRONIZADO ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  min-width: 300px;
+  max-width: 500px;
+  margin: 20px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ===== PONTUAÇÃO PADRONIZADA ===== */
+.score-display {
+  background: linear-gradient(145deg, #f0fbff, #e0f7ff);
+  border-radius: 12px;
+  padding: 15px 25px;
+  margin: 15px 0;
+  font-weight: bold;
+  color: #4d8055;
+  border: 2px solid #a3d9a3;
+}
+
+/* ===== FEEDBACK PADRONIZADO ===== */
+.feedback {
+  font-size: 1.3rem;
+  margin: 20px 0;
+  font-weight: bold;
+  min-height: 40px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.feedback.success {
+  color: #2a7d2e;
+  background: #e8f5e8;
+}
+
+.feedback.error {
+  color: #d32f2f;
+  background: #ffe8e8;
+}
+
+.feedback.info {
+  color: #1976d2;
+  background: #e3f2fd;
+}
+
+/* ===== RODAPÉ PADRONIZADO ===== */
+.game-footer {
+  margin-top: 40px;
+  padding: 20px;
+  background: #4d8055;
+  color: white;
+  text-align: center;
+  border-radius: 0 0 20px 20px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .game-container {
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  .diff-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .game-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .game-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .modal-box {
+    min-width: auto;
+    width: 90%;
+    padding: 20px;
+  }
+  
+  .modal-buttons {
+    flex-direction: column;
+  }
+
+  /* Ajustes específicos para jogo da memória em mobile */
+  .memory-board.easy {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 280px;
+    gap: 10px;
+  }
+
+  .memory-board.medium {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 320px;
+    gap: 8px;
+  }
+
+  .memory-board.hard {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 320px;
+    gap: 8px;
+  }
+
+  .memory-card {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-nav {
+    padding: 8px 15px;
+  }
+  
+  .top-nav a {
+    font-size: 1rem;
+    padding: 6px 12px;
+  }
+  
+  button, .btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+
+/* ===== ESTILOS ESPECÍFICOS DOS JOGOS ===== */
+
+/* JOGO DA MEMÓRIA */
+.memory-board {
+  display: grid;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px auto;
+  max-width: 600px;
+  padding: 20px;
+}
+
+/* Configurações específicas por dificuldade */
+.memory-board.easy {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 450px;
+}
+
+.memory-board.medium {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 450px;
+}
+
+.memory-board.hard {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 650px;
+}
+
+.memory-card {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(145deg, #a3d9a3, #8bc8a3);
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0;
+  position: relative;
+  perspective: 1000px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.memory-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.memory-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  display: none;
+}
+
+.memory-card.flipped {
+  background: white;
+  transform: scale(1.02);
+}
+
+.memory-card.flipped img {
+  display: block;
+}
+
+/* JOGO DE CONTAGEM */
+.objects-grid {
+  display: grid;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px auto;
+  padding: 20px;
+  background: linear-gradient(180deg,#f8fff9, #ffffff);
+  border-radius: 12px;
+  min-height: 160px;
+  max-width: 600px;
+}
+
+.objects-grid img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  margin: auto;
+  transition: transform 0.2s ease;
+}
+
+.objects-grid img:hover {
+  transform: scale(1.1);
+}
+
+.options-grid {
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.options-grid button {
+  background: white;
+  border: 2px solid #6bbf9c;
+  color: #6bbf9c;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.options-grid button:hover {
+  transform: translateY(-2px);
+  background: #f0fbff;
+}
+
+.options-grid button.correct {
+  background: #6bbf9c;
+  color: #fff;
+  border-color: #6bbf9c;
+}
+
+.options-grid button.wrong {
+  opacity: 0.5;
+  transform: translateY(1px);
+}
+
+/* PUZZLE NUMÉRICO */
+.puzzle-board {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.puzzle-tile {
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #6bbf9c, #4d8055);
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.puzzle-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.puzzle-tile.empty {
+  background: transparent;
+  cursor: default;
+  box-shadow: inset 0 0 0 2px #ddd;
+}
+
+.puzzle-tile.empty:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 2px #ddd;
+}
+
+/* JOGO DE SÍLABAS */
+.word-image {
+  width: 220px;
+  height: 180px;
+  object-fit: contain;
+  margin: 20px auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  background: white;
+  padding: 10px;
+  display: block;
+}
+
+.syllable-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 500px;
+}
+
+.syllable-btn {
+  background: linear-gradient(145deg, #87cefa, #70b8ff);
+  color: white;
+  border: none;
+  margin: 5px;
+  padding: 10px 18px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  min-width: 60px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.syllable-btn:hover {
+  background: linear-gradient(145deg, #70b8ff, #5aa3f0);
+  transform: translateY(-1px);
+}
+
+.syllable-btn.selected {
+  background: linear-gradient(145deg, #ffd700, #ffcc00);
+  color: #333;
+}
+
+.answer-area {
+  min-height: 80px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 3px dashed #6bbf9c;
+  max-width: 500px;
+  gap: 8px;
+}
+
+.answer-syllable {
+  background: #ffd700;
+  color: #333;
+  padding: 8px 16px;
+  margin: 3px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.answer-syllable:hover {
+  background: #ffcc00;
+  transform: scale(1.05);
+}
